@@ -1,0 +1,307 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1671.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;English Mini-Games A2–B2&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body{font-family:Arial;background:linear-gradient(135deg,#74ebd5,#acb6e5);margin:0;padding:20px;text-align:center}</p>
+<p class="p1">.container{max-width:1100px;margin:auto;background:#fff;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.2)}</p>
+<p class="p1">button,select,input{padding:10px 14px;margin:6px;font-size:1em;border-radius:8px;border:none}</p>
+<p class="p1">button{background:#4a69bd;color:white;cursor:pointer}</p>
+<p class="p1">button:hover{background:#6a89cc}</p>
+<p class="p1">.hidden{display:none}</p>
+<p class="p1">.progress{height:18px;background:#dcdde1;border-radius:10px;overflow:hidden;margin:10px 0}</p>
+<p class="p1">.progress div{height:100%;width:0;background:#44bd32;transition:.3s}</p>
+<p class="p1">.card{background:#f1f2f6;border-radius:8px;height:80px;display:flex;align-items:center;justify-content:center;font-size:1.2em;cursor:pointer}</p>
+<p class="p1">.flipped{background:#ffeaa7}</p>
+<p class="p1">.matched{background:#55efc4}</p>
+<p class="p1">#board{display:grid;gap:8px;justify-content:center;margin-top:15px}</p>
+<p class="p1">.grid{display:grid;gap:2px;justify-content:center;margin:15px}</p>
+<p class="p1">.cell{width:40px;height:40px;border:1px solid #636e72;text-align:center;font-size:1.1em;text-transform:uppercase}</p>
+<p class="p1">.black{background:#2f3640}</p>
+<p class="p1">.word{display:inline-block;padding:8px 12px;margin:4px;background:#dfe6e9;border-radius:6px;cursor:pointer}</p>
+<p class="p1">.word.used{background:#55efc4}</p>
+<p class="p1">.clues{text-align:left;max-width:700px;margin:auto}</p>
+<p class="p1">.score{font-weight:bold;margin-top:10px}</p>
+<p class="p1">.feedback{font-weight:bold;margin-top:10px}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1">&lt;h1&gt;<span class="s1">🎓</span> English Mini-Games&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;select id="level"&gt;</p>
+<p class="p1">&lt;option&gt;A2&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;B1&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;B2&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="menu"&gt;</p>
+<p class="p1">&lt;button onclick="show('pexeso')"&gt;<span class="s1">🧠</span> Pexeso&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('crossword')"&gt;<span class="s1">✏️</span> Crossword&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('verbs')"&gt;<span class="s1">🔄</span> Verb Tenses&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('order')"&gt;<span class="s1">🔤</span> Word Order&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="progress"&gt;&lt;div id="progressBar"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="score"&gt;Score: &lt;span id="score"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- PEXESO --&gt;</p>
+<p class="p1">&lt;div id="pexeso" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Pexeso&lt;/h2&gt;</p>
+<p class="p1">&lt;select id="size"&gt;</p>
+<p class="p1">&lt;option value="6"&gt;6×6&lt;/option&gt;</p>
+<p class="p1">&lt;option value="8"&gt;8×8&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;button onclick="startPexeso()"&gt;New round&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="back()"&gt;Menu&lt;/button&gt;</p>
+<p class="p1">&lt;div id="board"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;p id="pexesoFeedback" class="feedback"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- CROSSWORD --&gt;</p>
+<p class="p1">&lt;div id="crossword" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Crossword&lt;/h2&gt;</p>
+<p class="p1">&lt;div class="clues"&gt;</p>
+<p class="p1">&lt;b&gt;Across&lt;/b&gt;&lt;div id="across"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;b&gt;Down&lt;/b&gt;&lt;div id="down"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="grid" id="cwGrid"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button onclick="checkCrossword()"&gt;Check&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="newCrossword()"&gt;New crossword&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="back()"&gt;Menu&lt;/button&gt;</p>
+<p class="p1">&lt;p id="cwFeedback" class="feedback"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- VERBS --&gt;</p>
+<p class="p1">&lt;div id="verbs" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Verb Tenses&lt;/h2&gt;</p>
+<p class="p1">&lt;p id="verbSentence"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;select id="verbSelect"&gt;&lt;/select&gt;&lt;br&gt;</p>
+<p class="p1">&lt;button onclick="checkVerb()"&gt;Check&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="nextVerb()"&gt;Next&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="back()"&gt;Menu&lt;/button&gt;</p>
+<p class="p1">&lt;p id="verbFeedback" class="feedback"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- WORD ORDER --&gt;</p>
+<p class="p1">&lt;div id="order" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Word Order&lt;/h2&gt;</p>
+<p class="p1">&lt;div id="orderWords"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;p id="orderResult"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;button onclick="checkOrder()"&gt;Check&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="resetOrder()"&gt;New sentence&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="back()"&gt;Menu&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* ====== GLOBAL ====== */</p>
+<p class="p1">const board=document.getElementById('board');</p>
+<p class="p1">const scoreEl=document.getElementById('score');</p>
+<p class="p1">const progressBar=document.getElementById('progressBar');</p>
+<p class="p1">const levelSel=document.getElementById('level');</p>
+<p class="p2"><br></p>
+<p class="p1">let score=0,progress=0;</p>
+<p class="p1">levelSel.onchange=()=&gt;{score=0;progress=0;scoreEl.textContent=0;progressBar.style.width='0%'}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== NAV ====== */</p>
+<p class="p1">const screens=['pexeso','crossword','verbs','order'];</p>
+<p class="p1">function show(id){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('menu').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>screens.forEach(s=&gt;document.getElementById(s).classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById(id).classList.remove('hidden');</p>
+<p class="p1">}</p>
+<p class="p1">function back(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>screens.forEach(s=&gt;document.getElementById(s).classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('menu').classList.remove('hidden');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== SCORE ====== */</p>
+<p class="p1">function addScore(p){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>score+=p;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>progress=Math.min(100,progress+5);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>scoreEl.textContent=score;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>progressBar.style.width=progress+'%';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== AUDIO ====== */</p>
+<p class="p1">function speak(t){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(!speechSynthesis)return;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>speechSynthesis.cancel();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const u=new SpeechSynthesisUtterance(t);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>u.lang='en-US';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>speechSynthesis.speak(u);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== PEXESO ====== */</p>
+<p class="p1">const pexesoWords={</p>
+<p class="p1"><span class="Apple-converted-space"> </span>A2:['cat','dog','apple','house','car','tree'],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B1:['train','phone','computer','bread','chair','clock'],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B2:['strategy','goal','project','system','result','process']</p>
+<p class="p1">};</p>
+<p class="p1">const emojis={cat:'<span class="s1">🐱</span>',dog:'<span class="s1">🐶</span>',apple:'<span class="s1">🍎</span>',house:'<span class="s1">🏠</span>',car:'<span class="s1">🚗</span>',tree:'<span class="s1">🌳</span>',</p>
+<p class="p1">train:'<span class="s1">🚆</span>',phone:'<span class="s1">📱</span>',computer:'<span class="s1">💻</span>',bread:'<span class="s1">🍞</span>',chair:'🪑',clock:'<span class="s1">⏰</span>',</p>
+<p class="p1">strategy:'<span class="s1">🧠</span>',goal:'<span class="s1">🎯</span>',project:'<span class="s1">📁</span>',system:'<span class="s1">⚙️</span>',result:'<span class="s1">📊</span>',process:'<span class="s1">🔄</span>'};</p>
+<p class="p2"><br></p>
+<p class="p1">let first=null,lock=false,matched=0,totalPairs=0;</p>
+<p class="p1">function startPexeso(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const size=+document.getElementById('size').value;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const words=[...pexesoWords[levelSel.value]];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>totalPairs=(size*size)/2;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>matched=0;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>board.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>board.style.gridTemplateColumns=`repeat(${size},1fr)`;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('pexesoFeedback').textContent='';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let cards=[];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>words.sort(()=&gt;Math.random()-.5).slice(0,totalPairs).forEach(w=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cards.push({id:w,v:w},{id:w,v:emojis[w]});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>cards.sort(()=&gt;Math.random()-.5).forEach(c=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const d=document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.className='card';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.textContent='?';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.onclick=()=&gt;flip(d,c);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1">}</p>
+<p class="p1">function flip(card,c){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(lock||card.classList.contains('matched')||card.classList.contains('flipped'))return;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>card.classList.add('flipped');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>card.textContent=c.v;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(!first){first={card,c};return}</p>
+<p class="p1"><span class="Apple-converted-space"> </span>lock=true;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(first.c.id===c.id &amp;&amp; first.c.v!==c.v){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.classList.add('matched');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>first.card.classList.add('matched');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>matched++;addScore(10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(matched===totalPairs)document.getElementById('pexesoFeedback').textContent='<span class="s1">🎉</span> All pairs found!';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resetP();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>} else setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.textContent='?';first.card.textContent='?';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.classList.remove('flipped');first.card.classList.remove('flipped');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resetP();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>},700);</p>
+<p class="p1">}</p>
+<p class="p1">function resetP(){first=null;lock=false}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== CROSSWORD ====== */</p>
+<p class="p1">const crosswordPools={</p>
+<p class="p1"><span class="Apple-converted-space"> </span>A2:[{size:5,across:[{n:1,r:0,c:0,w:'HOUSE',cl:'I live in a small ___'}],down:[{n:2,r:0,c:2,w:'USE',cl:'To do something with an object'}]}],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B1:[{size:7,across:[{n:1,r:0,c:0,w:'OFFICE',cl:'You usually work here'}],down:[{n:2,r:0,c:3,w:'FILE',cl:'Document on a computer'}]}],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B2:[{size:9,across:[{n:1,r:0,c:0,w:'STRATEGY',cl:'A long-term plan'}],down:[{n:2,r:0,c:4,w:'GOAL',cl:'Something you want to achieve'}]}]</p>
+<p class="p1">};</p>
+<p class="p1">let cwSolution={};</p>
+<p class="p1">function newCrossword(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const data=crosswordPools[levelSel.value][0];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>cwGrid.innerHTML='';across.innerHTML='';down.innerHTML='';cwSolution={};</p>
+<p class="p1"><span class="Apple-converted-space"> </span>cwGrid.style.gridTemplateColumns=`repeat(${data.size},40px)`;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const grid=Array.from({length:data.size},()=&gt;Array(data.size).fill(null));</p>
+<p class="p1"><span class="Apple-converted-space"> </span>data.across.forEach(i=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>across.innerHTML+=`${i.n}. ${i.cl}&lt;br&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[...i.w].forEach((l,k)=&gt;cwSolution[`${i.r},${i.c+k}`]=l);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>data.down.forEach(i=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>down.innerHTML+=`${i.n}. ${i.cl}&lt;br&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[...i.w].forEach((l,k)=&gt;cwSolution[`${i.r+k},${i.c}`]=l);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>for(let r=0;r&lt;data.size;r++)for(let c=0;c&lt;data.size;c++){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const inp=document.createElement('input');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inp.maxLength=1;inp.className='cell';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!cwSolution[`${r},${c}`]){inp.disabled=true;inp.classList.add('black')}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inp.oninput=()=&gt;{if(inp.nextSibling)inp.nextSibling.focus()};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>inp.dataset.key=`${r},${c}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cwGrid.appendChild(inp);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>}</p>
+<p class="p1">}</p>
+<p class="p1">function checkCrossword(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let ok=true;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>[...cwGrid.children].forEach(i=&gt;{if(!i.disabled&amp;&amp;i.value.toUpperCase()!==cwSolution[i.dataset.key])ok=false});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>cwFeedback.textContent=ok?'<span class="s1">✅</span> Correct!':'<span class="s1">❌</span> Try again';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(ok)addScore(20);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== VERBS ====== */</p>
+<p class="p1">const verbPools={</p>
+<p class="p1"><span class="Apple-converted-space"> </span>A2:[{s:'Yesterday I ___ tired.',a:'was',e:'Past simple of be.'}],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B1:[{s:'I have ___ there before.',a:'been',e:'Present perfect.'}],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B2:[{s:'If I ___ more time, I would help.',a:'had',e:'Second conditional.'}]</p>
+<p class="p1">};</p>
+<p class="p1">let vIndex=0,currentVerb=null;</p>
+<p class="p1">function nextVerb(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const arr=verbPools[levelSel.value];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>currentVerb=arr[vIndex++%arr.length];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>verbSentence.textContent=currentVerb.s.replace('___','_____');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const opts=[currentVerb.a,'is','were','have','will'].sort(()=&gt;Math.random()-.5);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>verbSelect.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>opts.forEach(o=&gt;verbSelect.innerHTML+=`&lt;option&gt;${o}&lt;/option&gt;`);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>verbFeedback.textContent='';</p>
+<p class="p1">}</p>
+<p class="p1">function checkVerb(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(verbSelect.value===currentVerb.a){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>verbFeedback.textContent='<span class="s1">✅</span> Correct — '+currentVerb.e;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addScore(5);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>} else verbFeedback.textContent='<span class="s1">❌</span> '+currentVerb.e;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ====== WORD ORDER ====== */</p>
+<p class="p1">const orderSentences={</p>
+<p class="p1"><span class="Apple-converted-space"> </span>A2:['I like learning English'],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B1:['She goes to school every day'],</p>
+<p class="p1"><span class="Apple-converted-space"> </span>B2:['If I had time I would travel more']</p>
+<p class="p1">};</p>
+<p class="p1">let oIndex=0;</p>
+<p class="p1">function resetOrder(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const s=orderSentences[levelSel.value][oIndex++%orderSentences[levelSel.value].length];</p>
+<p class="p1"><span class="Apple-converted-space"> </span>orderResult.dataset.answer=s;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>orderResult.textContent='';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>orderWords.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space"> </span>speak(s);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>s.split(' ').sort(()=&gt;Math.random()-.5).forEach(w=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const d=document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.className='word';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.textContent=w;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.onclick=()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">   </span>if(d.classList.contains('used')){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.classList.remove('used');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>orderResult.textContent=orderResult.textContent.replace(w+' ','');</p>
+<p class="p1"><span class="Apple-converted-space">   </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.classList.add('used');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>orderResult.textContent+=w+' ';</p>
+<p class="p1"><span class="Apple-converted-space">   </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>orderWords.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1">}</p>
+<p class="p1">function checkOrder(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(orderResult.textContent.trim()===orderResult.dataset.answer){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>orderResult.textContent='Correct!';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addScore(5);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>} else orderResult.textContent='Try again';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* INIT */</p>
+<p class="p1">newCrossword();nextVerb();resetOrder();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
